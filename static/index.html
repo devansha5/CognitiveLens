@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CognitiveLens | Behavioral Workload Lab</title>
+<link rel="stylesheet" href="styles.css">
+<script src="reference-data.js" defer></script>
+<script src="research-data.js" defer></script>
+<script src="research-explorer.js" defer></script>
+<script src="data-lab.js" defer></script>
+<script src="model-core.js" defer></script>
+<script src="model-lab.js" defer></script>
+<script src="profile.js" defer></script>
+<script src="science.js" defer></script>
+<script src="account.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><div class="brandmark"><span></span><span></span><span></span></div><div><strong>CognitiveLens</strong><small>An interactive cognition lab</small></div></a>
+  <nav aria-label="Main navigation">
+    <button class="nav active" data-view="overview"><span class="navicon">◫</span> Home</button>
+    <button class="nav" data-view="experiments"><span class="navicon">◈</span> Challenges</button>
+    <button class="nav" data-view="profile"><span class="navicon">✦</span> My profile</button>
+    <button class="nav" data-view="results"><span class="navicon">▥</span> Science results</button>
+    <button class="nav" data-view="data"><span class="navicon">▤</span> Data Lab</button>
+    <button class="nav" data-view="model"><span class="navicon">⌁</span> Model Lab</button>
+    <button class="nav" data-view="methodology"><span class="navicon">◎</span> The science</button>
+  </nav>
+  <div class="sidebar-bottom"><button class="nav" data-view="account"><span class="navicon">○</span> <span id="account-indicator">Sign in (optional)</span></button><div class="status"><i></i> Local research workspace</div><p>Session data stays on this device.</p></div>
+</aside>
+<main id="main">
+  <header class="topbar"><div><span class="eyebrow" id="crumb">COGNITIVE SCIENCE / HUMAN COMPUTER INTERACTION</span><h1 id="page-title">The lab</h1></div><button class="button primary" id="new-session">Try a challenge <span>+</span></button></header>
+  <section id="view-overview" class="view"></section>
+  <section id="view-experiments" class="view hidden"></section>
+  <section id="view-profile" class="view hidden"></section>
+  <section id="view-results" class="view hidden"></section>
+  <section id="view-data" class="view hidden"></section>
+  <section id="view-model" class="view hidden"></section>
+  <section id="view-account" class="view hidden"></section>
+  <section id="view-methodology" class="view hidden"></section>
+  <section id="view-run" class="view hidden"></section>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite" class="toast hidden"></div>
+<dialog id="consent-dialog">
+  <div class="dialog-body"><div class="eyebrow">BEFORE YOU BEGIN</div><h2 id="consent-title">Start experiment</h2><p id="consent-description"></p>
+  <div class="notice"><strong>Privacy & participation</strong><p>The app records trial correctness, response timing, aggregate pointer distance, coarse pointer-density maps, and aggregate keystroke timing within the active experiment. It does not store text you type, key identities, or individual pointer trajectories. Results are saved locally.</p><p>This is an experimental research tool, not a diagnostic assessment. You can stop at any time.</p></div>
+  <div class="participant-field"><label for="participant-code">Optional anonymous study code</label><p>For repeated research sessions only. Generate a random code and keep it for repeat sessions. Do not enter your name or NetID; leave blank for personal practice.</p><div><input id="participant-code" type="text" maxlength="10" autocomplete="off" placeholder="P-XXXXXXXX" spellcheck="false"><button class="button secondary" id="generate-participant" type="button">Generate code</button></div><small id="participant-error" aria-live="polite"></small></div><label class="check"><input type="checkbox" id="consent-check"> I understand and consent to this local session.</label>
+  <div class="dialog-actions"><button class="button secondary" id="consent-cancel">Cancel</button><button class="button primary" id="consent-start" disabled>Begin</button></div></div>
+</dialog>
+</body>
+</html>
