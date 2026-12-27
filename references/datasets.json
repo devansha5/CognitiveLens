@@ -1,0 +1,34 @@
+[
+  {
+    "id": "lakens-stroop",
+    "title": "Stroop interference",
+    "study": "Daniel Lakens, 2013–2014",
+    "file": "lakens-stroop.csv",
+    "source_url": "https://github.com/Lakens/Stroop",
+    "license": "MIT (original repository)",
+    "row_count": 131,
+    "participant_count": 131,
+    "granularity": "paired block completion times",
+    "unit": "s",
+    "note": "Self-timed color-naming blocks; not individual trial reaction times.",
+    "redistribution": "permitted-by-source-license",
+    "expected_sha256": "37191c2a59b599f4ceb7c1cf16a8adcc0eb79d2e8a77e8725422dc607e41cedf"
+  },
+  {
+    "id": "belenky-sleepstudy",
+    "title": "Reaction time across study days",
+    "study": "Belenky et al. (2003), sleepstudy subset distributed with lme4",
+    "file": "sleepstudy.csv",
+    "source_url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/lme4/sleepstudy.csv",
+    "documentation_url": "https://lme4.github.io/lme4/reference/sleepstudy.html",
+    "license": "lme4 package: GPL >= 2. Rdatasets notes that row-level dataset licenses are not always definitive; verify redistribution before public deployment.",
+    "row_count": 180,
+    "participant_count": 18,
+    "granularity": "participant-day mean reaction times",
+    "unit": "ms",
+    "note": "One condition group, 10 study days. Days 0–1 adaptation/training; day 2 baseline; subsequent days in restricted-sleep protocol. Not an individual prediction or sleep recommendation. Retain study attribution.",
+    "optional": true,
+    "redistribution": "review-required",
+    "expected_sha256": "20922ddc87d538bf2344f73d49000eeb2d7e14934b6191a3e071fefc329942c4"
+  }
+]
