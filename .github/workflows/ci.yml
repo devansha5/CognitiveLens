@@ -1,0 +1,45 @@
+name: Validate CognitiveLens
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: cognitivelens_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci -d cognitivelens_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      CL_TEST_DATABASE_URL: postgresql://ci:ci_test_password@127.0.0.1:5432/cognitivelens_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt -r requirements-ml.txt
+      # Optional public reference fetched for CI only, checked against the source hash.
+      # Neither raw study rows nor generated full snapshots are committed or published.
+      - run: python tools/fetch_research.py
+      - run: python tools/ingest_research.py
+      - run: python -m unittest discover -s tests -v
+      - run: node tests/test_app.cjs
+      - run: python tools/evaluate_published.py
+      - run: python tools/evaluate_sklearn.py
+      - run: python tools/build_standalone.py
+      - working-directory: research_frontend
+        run: npm install --no-audit --no-fund && npm run build
