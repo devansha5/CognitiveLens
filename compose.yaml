@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cognitivelens
+      POSTGRES_USER: cognitivelens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cognitivelens -d cognitivelens"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  web:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://cognitivelens:${POSTGRES_PASSWORD}@postgres:5432/cognitivelens
+      CL_ALLOWED_HOSTS: localhost,127.0.0.1
+      CL_SECURE_COOKIES: "0"
+      CL_SMTP_HOST: ${CL_SMTP_HOST:-}
+      CL_SMTP_FROM: ${CL_SMTP_FROM:-}
+      CL_SMTP_MODE: ${CL_SMTP_MODE:-ssl}
+      CL_SMTP_PORT: ${CL_SMTP_PORT:-465}
+      CL_SMTP_USERNAME: ${CL_SMTP_USERNAME:-}
+      CL_SMTP_PASSWORD: ${CL_SMTP_PASSWORD:-}
+    ports:
+      - "127.0.0.1:8765:8765"
+volumes:
+  postgres_data:

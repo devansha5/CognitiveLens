@@ -1,0 +1,13 @@
+data/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
+node_modules/
+dist/
+# Optional research data and derived full snapshots must not be committed.
+references/sleepstudy.csv
+static/research-data.js
+static/research-data.json
+CognitiveLens.html
